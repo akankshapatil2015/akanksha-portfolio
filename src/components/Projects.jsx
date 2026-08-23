@@ -2,6 +2,8 @@ import antigravityImage from '../assets/antigravity.png';
 import dashboardImage from '../assets/dashboard.png';
 import portfolioImage from '../assets/portfolio.png';
 import accredianImage from '../assets/accredian.png';
+import extrovertsImage from '../assets/extroverts.png';
+import game2048Image from '../assets/game2048.png';
 
 function Projects() {
   const projects = [
@@ -23,6 +25,7 @@ function Projects() {
       githubLink:
         'https://github.com/akankshapatil2015/accredian-enterprise-clone',
     },
+
     {
       number: '02',
       title: 'Anti-Gravity Interactive Simulation',
@@ -39,6 +42,7 @@ function Projects() {
       liveDemoLink: 'https://antigravity-clone-psi.vercel.app/',
       githubLink: 'https://github.com/akankshapatil2015/antigravity-clone',
     },
+
     {
       number: '03',
       title: 'Interactive React Dashboard',
@@ -49,6 +53,42 @@ function Projects() {
       liveDemoLink: 'https://dashboard-ui-virid-three.vercel.app/',
       githubLink: 'https://github.com/akankshapatil2015/dashboard-ui',
     },
+
+    {
+      number: '04',
+      title: 'Extroverts Signup Wizard',
+      description:
+        'A responsive multi-step signup experience built with React, featuring form validation, step navigation, interactive UI states, loading feedback, and a mobile-first design.',
+      technologies: [
+        'React',
+        'JavaScript',
+        'CSS',
+        'Multi-step Form',
+        'Form Validation',
+        'Responsive UI',
+      ],
+      image: extrovertsImage,
+      liveDemoLink: 'https://extroverts-signup-wizard-three.vercel.app/',
+      githubLink:
+        'https://github.com/akankshapatil2015/extroverts-signup-wizard',
+    },
+    {
+      number: '05',
+      title: '2048 Game Implementation',
+      description:
+        'A browser-based 2048 game built with HTML, CSS, and JavaScript, featuring tile merging, keyboard controls, game-over detection, a restart flow, and a responsive game interface.',
+      technologies: [
+        'HTML5',
+        'CSS3',
+        'JavaScript',
+        'Game Logic',
+        'DOM Manipulation',
+        'Responsive UI',
+      ],
+      image: game2048Image,
+      liveDemoLink: 'https://game-2048-dusky.vercel.app/',
+      githubLink: 'https://github.com/akankshapatil2015/game-2048',
+    },
   ];
 
   return (
@@ -56,36 +96,75 @@ function Projects() {
       <div className='projects-heading'>
         <div>
           <span className='projects-label'>04 / FEATURED WORK</span>
-          <h2>Selected <span>projects.</span></h2>
+          <h2>
+            Selected <span>projects.</span>
+          </h2>
         </div>
+
         <div className='heading-line'></div>
       </div>
 
       <div className='projects-grid'>
         {projects.map((project) => (
           <article className='project-item' key={project.number}>
-            <a href={project.liveDemoLink} target='_blank' rel='noreferrer' className='project-image-wrapper'>
-              <img src={project.image} alt={`${project.title} project screenshot`} className='project-image' />
+            <a
+              href={project.liveDemoLink}
+              target='_blank'
+              rel='noreferrer'
+              className='project-image-wrapper'
+            >
+              <img
+                src={project.image}
+                alt={`${project.title} project screenshot`}
+                className='project-image'
+              />
+
               <span className='project-number'>{project.number}</span>
             </a>
+
             <div className='project-title-row'>
               <h3>{project.title}</h3>
-              <a href={project.liveDemoLink} target='_blank' rel='noreferrer' className='project-external-link' aria-label={`Open ${project.title}`}>↗</a>
+
+              <a
+                href={project.liveDemoLink}
+                target='_blank'
+                rel='noreferrer'
+                className='project-external-link'
+                aria-label={`Open ${project.title}`}
+              >
+                ↗
+              </a>
             </div>
+
             <p className='project-description'>{project.description}</p>
+
             <div className='project-tech'>
-              {project.technologies.map((technology) => <span key={technology}>{technology}</span>)}
+              {project.technologies.map((technology) => (
+                <span key={technology}>{technology}</span>
+              ))}
             </div>
+
             <div className='project-links'>
-              <a href={project.liveDemoLink} target='_blank' rel='noreferrer'>Live Demo ↗</a>
-              <a href={project.githubLink} target='_blank' rel='noreferrer'>GitHub ↗</a>
+              <a href={project.liveDemoLink} target='_blank' rel='noreferrer'>
+                Live Demo ↗
+              </a>
+
+              <a href={project.githubLink} target='_blank' rel='noreferrer'>
+                GitHub ↗
+              </a>
             </div>
           </article>
         ))}
       </div>
 
       <div className='projects-view-all'>
-        <a href='https://github.com/akankshapatil2015' target='_blank' rel='noreferrer'>View All Projects ↗</a>
+        <a
+          href='https://github.com/akankshapatil2015'
+          target='_blank'
+          rel='noreferrer'
+        >
+          View All Projects ↗
+        </a>
       </div>
     </section>
   );
