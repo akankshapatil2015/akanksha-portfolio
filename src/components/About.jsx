@@ -1,6 +1,6 @@
 function About() {
   return (
-    <section id='about' className='about section'>
+    <section id='about' className='about section reveal-right'>
       <div className='section-heading'>
         <span>01</span>
         <h2>About <strong>Me</strong></h2>

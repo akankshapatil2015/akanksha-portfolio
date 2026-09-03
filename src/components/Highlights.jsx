@@ -7,9 +7,9 @@ function Highlights() {
   ];
 
   return (
-    <section id='highlights' className='highlights section'>
+    <section id='highlights' className='highlights section reveal-right'>
       <div className='section-heading'>
-        <span>03</span>
+        <span>05</span>
         <h2>Career <strong>Highlights</strong></h2>
       </div>
       <p className='highlights-intro'>A snapshot of outcomes, experience, and the way I approach modern frontend work.</p>

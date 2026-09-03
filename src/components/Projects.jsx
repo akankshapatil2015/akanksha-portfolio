@@ -1,6 +1,6 @@
+import { useState } from 'react';
 import antigravityImage from '../assets/antigravity.png';
 import dashboardImage from '../assets/dashboard.png';
-import portfolioImage from '../assets/portfolio.png';
 import accredianImage from '../assets/accredian.png';
 import extrovertsImage from '../assets/extroverts.png';
 import game2048Image from '../assets/game2048.png';
@@ -91,21 +91,42 @@ function Projects() {
     },
   ];
 
-  return (
-    <section id='projects' className='projects section'>
-      <div className='projects-heading'>
-        <div>
-          <span className='projects-label'>04 / FEATURED WORK</span>
-          <h2>
-            Selected <span>projects.</span>
-          </h2>
-        </div>
+  const [activeFilter, setActiveFilter] = useState('All');
 
-        <div className='heading-line'></div>
+  const filteredProjects =
+    activeFilter === 'All'
+      ? projects
+      : projects.filter((project) =>
+          project.technologies.some(
+            (technology) =>
+              technology.toLowerCase() === activeFilter.toLowerCase(),
+          ),
+        );
+
+  return (
+    <section id='projects' className='projects section reveal-right'>
+      <div className='section-heading'>
+          <span>03</span>
+          <h2>
+            Selected <strong>projects</strong>
+          </h2>
+      </div>
+
+      <div className='project-filters'>
+        {['All', 'React', 'Next.js', 'JavaScript'].map((filter) => (
+          <button
+            key={filter}
+            type='button'
+            className={activeFilter === filter ? 'active' : ''}
+            onClick={() => setActiveFilter(filter)}
+          >
+            {filter}
+          </button>
+        ))}
       </div>
 
       <div className='projects-grid'>
-        {projects.map((project) => (
+        {filteredProjects.map((project) => (
           <article className='project-item' key={project.number}>
             <a
               href={project.liveDemoLink}
@@ -117,6 +138,8 @@ function Projects() {
                 src={project.image}
                 alt={`${project.title} project screenshot`}
                 className='project-image'
+                loading='lazy'
+                decoding='async'
               />
 
               <span className='project-number'>{project.number}</span>

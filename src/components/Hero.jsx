@@ -1,7 +1,7 @@
 import resume from '../assets/Akanksha_Patil_Resume.pdf';
 function Hero() {
   return (
-    <section className='hero' id='home'>
+    <section className='hero reveal-left' id='home'>
       <div className='hero-content'>
         <div className='hero-eyebrow'>
           <span className='status-dot'></span>

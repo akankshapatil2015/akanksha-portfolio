@@ -47,6 +47,7 @@ function Navbar() {
         <a href='#experience'>Experience</a>
         <a href='#projects'>Projects</a>
         <a href='#skills'>Skills</a>
+        <a href='#blog'>Blog</a>
         <a href='#contact'>Contact</a>
       </nav>
 
@@ -83,8 +84,11 @@ function Navbar() {
           <a href='#skills' onClick={closeMenu}>
             <span>05</span> Skills
           </a>
+          <a href='#blog' onClick={closeMenu}>
+            <span>06</span> Blog
+          </a>
           <a href='#contact' onClick={closeMenu}>
-            <span>06</span> Contact
+            <span>07</span> Contact
           </a>
         </nav>
 

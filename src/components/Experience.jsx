@@ -1,6 +1,6 @@
 function Experience() {
   return (
-    <section id='experience' className='experience section'>
+    <section id='experience' className='experience section reveal-left'>
       <div className='section-heading'>
         <span>02</span>
         <h2>
@@ -76,8 +76,8 @@ function Experience() {
 
           <div className='experience-content'>
             <p>
-              Built scalable frontend solutions for web and e-commerce
-              platforms using React.js, Next.js, Redux and TypeScript.
+              Built scalable frontend solutions for web and e-commerce platforms
+              using React.js, Next.js, Redux and TypeScript.
             </p>
 
             <ul>
@@ -90,8 +90,8 @@ function Experience() {
                 management and frontend performance optimization.
               </li>
               <li>
-                Implemented lazy loading, code splitting, image optimization
-                and SSR for faster page loads.
+                Implemented lazy loading, code splitting, image optimization and
+                SSR for faster page loads.
               </li>
               <li>
                 Integrated Shopify (Liquid), Klaviyo, Mixpanel and Hotjar for

@@ -87,9 +87,9 @@ function Skills() {
   ];
 
   return (
-    <section id='skills' className='skills section'>
+    <section id='skills' className='skills section reveal-left'>
       <div className='section-heading'>
-        <span>05</span>
+        <span>04</span>
         <h2>
           Technical <strong>Skills</strong>
         </h2>
