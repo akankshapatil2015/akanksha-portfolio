@@ -1,15 +1,16 @@
-import resume from '../assets/Akanksha_Patil_Resume.pdf';
-function Hero() {
+import { siteConfig } from '@/data/site';
+
+export default function Hero() {
   return (
     <section className='hero reveal-left' id='home'>
       <div className='hero-content'>
         <div className='hero-eyebrow'>
-          <span className='status-dot'></span>
+          <span className='status-dot' aria-hidden='true'></span>
           FRONTEND ENGINEER
         </div>
 
         <h1>
-          Hi, I'm <span>Akanksha</span>
+          Hi, I&apos;m <span>Akanksha</span>
           <br />I build fast, scalable web experiences.
         </h1>
 
@@ -28,28 +29,28 @@ function Hero() {
 
         <div className='hero-actions'>
           <a href='#projects' className='primary-button'>
-            <span>&lt;/&gt;</span>
+            <span aria-hidden='true'>&lt;/&gt;</span>
             View Projects
           </a>
 
           <a
-            href={resume}
+            href={siteConfig.resume}
             target='_blank'
             rel='noopener noreferrer'
             className='secondary-button'
           >
-            <span>↓</span>
+            <span aria-hidden='true'>↓</span>
             Download Resume
           </a>
 
           <a href='#contact' className='secondary-button'>
-            <span>✉</span>
+            <span aria-hidden='true'>✉</span>
             Contact Me
           </a>
         </div>
       </div>
 
-      <div className='hero-terminal-wrapper'>
+      <div className='hero-terminal-wrapper' aria-hidden='true'>
         <div className='terminal-glow'></div>
 
         <div className='terminal'>
@@ -77,34 +78,34 @@ function Hero() {
               </div>
 
               <div className='code-indent'>
-                <span className='code-key'>"role"</span>
+                <span className='code-key'>&quot;role&quot;</span>
                 <span className='code-symbol'>:</span>{' '}
-                <span className='code-string'>"Frontend Engineer"</span>
+                <span className='code-string'>&quot;Frontend Engineer&quot;</span>
                 <span className='code-symbol'>,</span>
               </div>
 
               <div className='code-indent'>
-                <span className='code-key'>"stack"</span>
+                <span className='code-key'>&quot;stack&quot;</span>
                 <span className='code-symbol'>:</span>{' '}
                 <span className='code-array'>
-                  ["React", "Next.js", "TypeScript"]
+                  [&quot;React&quot;, &quot;Next.js&quot;, &quot;TypeScript&quot;]
                 </span>
                 <span className='code-symbol'>,</span>
               </div>
 
               <div className='code-indent'>
-                <span className='code-key'>"focus"</span>
+                <span className='code-key'>&quot;focus&quot;</span>
                 <span className='code-symbol'>:</span>{' '}
                 <span className='code-array'>
-                  ["Performance", "SEO", "Accessibility"]
+                  [&quot;Performance&quot;, &quot;SEO&quot;, &quot;Accessibility&quot;]
                 </span>
                 <span className='code-symbol'>,</span>
               </div>
 
               <div className='code-indent'>
-                <span className='code-key'>"impact"</span>
+                <span className='code-key'>&quot;impact&quot;</span>
                 <span className='code-symbol'>:</span>{' '}
-                <span className='code-string'>"4,000+ pages optimized"</span>
+                <span className='code-string'>&quot;4,000+ pages optimized&quot;</span>
               </div>
 
               <div>
@@ -133,7 +134,7 @@ function Hero() {
             <span className='code-yellow'>[</span>
             <br />
             <span className='code-white'>
-              &nbsp;&nbsp;"Build", "Debug", "Review"
+              &nbsp;&nbsp;&quot;Build&quot;, &quot;Debug&quot;, &quot;Review&quot;
             </span>
             <br />
             <span className='code-yellow'>]</span>
@@ -148,10 +149,10 @@ function Hero() {
 
       <a href='#about' className='scroll-indicator'>
         <span>SCROLL TO EXPLORE</span>
-        <span className='scroll-arrow'>↓</span>
+        <span className='scroll-arrow' aria-hidden='true'>
+          ↓
+        </span>
       </a>
     </section>
   );
 }
-
-export default Hero;
