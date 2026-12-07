@@ -1,10 +1,26 @@
-function About() {
+import SectionHeading from './SectionHeading';
+
+const focusAreas = [
+  {
+    title: 'Frontend Engineering',
+    description: 'React, Next.js, TypeScript and reusable UI patterns for maintainable products.',
+  },
+  {
+    title: 'Performance & SEO',
+    description: 'Core Web Vitals, structured data, accessibility and technical SEO at scale.',
+  },
+  {
+    title: 'AI-Augmented Workflow',
+    description: 'AI-assisted exploration, debugging and refactoring with human review at every step.',
+  },
+];
+
+export default function About() {
   return (
     <section id='about' className='about section reveal-right'>
-      <div className='section-heading'>
-        <span>01</span>
-        <h2>About <strong>Me</strong></h2>
-      </div>
+      <SectionHeading section='about'>
+        About <strong>Me</strong>
+      </SectionHeading>
 
       <div className='about-grid'>
         <div className='about-content'>
@@ -27,25 +43,15 @@ function About() {
         </div>
 
         <div className='about-focus'>
-          <div className='focus-card'>
-            <span className='focus-number'>01</span>
-            <h3>Frontend Engineering</h3>
-            <p>React, Next.js, TypeScript and reusable UI patterns for maintainable products.</p>
-          </div>
-          <div className='focus-card'>
-            <span className='focus-number'>02</span>
-            <h3>Performance &amp; SEO</h3>
-            <p>Core Web Vitals, structured data, accessibility and technical SEO at scale.</p>
-          </div>
-          <div className='focus-card'>
-            <span className='focus-number'>03</span>
-            <h3>AI-Augmented Workflow</h3>
-            <p>AI-assisted exploration, debugging and refactoring with human review at every step.</p>
-          </div>
+          {focusAreas.map((area, index) => (
+            <div className='focus-card' key={area.title}>
+              <span className='focus-number'>{String(index + 1).padStart(2, '0')}</span>
+              <h3>{area.title}</h3>
+              <p>{area.description}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
   );
 }
-
-export default About;
