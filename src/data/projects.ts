@@ -1,5 +1,5 @@
 import type { StaticImageData } from 'next/image';
-import accredianImage from '@/assets/accredian.png';
+import learnovaImage from '@/assets/learnova.png';
 import antigravityImage from '@/assets/antigravity.png';
 import dashboardImage from '@/assets/dashboard.png';
 import extrovertsImage from '@/assets/extroverts.png';
@@ -21,13 +21,13 @@ export type ProjectFilter = (typeof projectFilters)[number];
 export const projects: Project[] = [
   {
     number: '01',
-    title: 'Accredian Enterprise Website Clone',
+    title: 'Learnova: Enterprise Upskilling Platform',
     description:
-      'Built with reusable React components and responsive layouts, including navigation, FAQ interactions, lead capture, API integration, and mobile-first UI behavior.',
-    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'API Integration', 'Responsive UI', 'SEO'],
-    image: accredianImage,
-    liveDemoLink: 'https://accredian-enterprise-clone-o9bmdpcc9.vercel.app/',
-    githubLink: 'https://github.com/akankshapatil2015/accredian-enterprise-clone',
+      'Marketing site and lead pipeline for a fictional corporate-upskilling brand. Enquiries are validated with a shared Zod schema in a Server Action, stored in Postgres, emailed to the team and protected from spam. A GitHub sign-in admin dashboard lets staff search, update and export leads. WCAG 2.2 AA with 0 axe violations.',
+    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Server Actions', 'Zod', 'PostgreSQL', 'Drizzle ORM', 'Better Auth', 'Accessibility'],
+    image: learnovaImage,
+    liveDemoLink: 'https://learnova-3a98y076d-akankshapatil2015s-projects.vercel.app/',
+    githubLink: 'https://github.com/akankshapatil2015/learnova',
   },
   {
     number: '02',
