@@ -26,7 +26,7 @@ export const projects: Project[] = [
       'Marketing site and lead pipeline for a fictional corporate-upskilling brand. Enquiries are validated with a shared Zod schema in a Server Action, stored in Postgres, emailed to the team and protected from spam. A GitHub sign-in admin dashboard lets staff search, update and export leads. WCAG 2.2 AA with 0 axe violations.',
     technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Server Actions', 'Zod', 'PostgreSQL', 'Drizzle ORM', 'Better Auth', 'Accessibility'],
     image: learnovaImage,
-    liveDemoLink: 'https://learnova-3a98y076d-akankshapatil2015s-projects.vercel.app/',
+    liveDemoLink: 'https://learnova-akanksha.vercel.app/',
     githubLink: 'https://github.com/akankshapatil2015/learnova',
   },
   {
