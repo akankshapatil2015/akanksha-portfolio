@@ -1297,6 +1297,12 @@ img {
     background 0.3s ease;
 }
 
+.experience-card-compact .experience-top {
+  padding-bottom: 0;
+
+  border-bottom: 0;
+}
+
 .experience-card:hover {
   transform: translateY(-3px);
 
