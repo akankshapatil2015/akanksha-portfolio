@@ -1,3 +1,4 @@
+import { blogPosts } from './blog';
 import { caseStudies } from './caseStudies';
 
 export const siteConfig = {
@@ -35,6 +36,7 @@ const allNavItems = [
   { id: 'education', label: 'Education' },
   { id: 'case-studies', label: 'Case Studies' },
   { id: 'projects', label: 'Projects' },
+  { id: 'blog', label: 'Blog' },
   { id: 'skills', label: 'Skills' },
   { id: 'highlights', label: 'Highlights' },
   { id: 'contact', label: 'Contact' },
@@ -42,9 +44,10 @@ const allNavItems = [
 
 export type SectionId = (typeof allNavItems)[number]['id'];
 
-/** Nav items for sections that render; Case Studies is hidden until one is published. */
+/** Nav items for sections that render; Case Studies and Blog are hidden until they have content. */
 export const navItems = allNavItems.filter(
-  (item) => item.id !== 'case-studies' || caseStudies.length > 0,
+  (item) =>
+    (item.id !== 'case-studies' || caseStudies.length > 0) && (item.id !== 'blog' || blogPosts.length > 0),
 );
 
 /** Two-digit section number derived from nav order, so numbering never drifts. */

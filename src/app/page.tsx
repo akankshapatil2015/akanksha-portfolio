@@ -1,4 +1,5 @@
 import About from '@/components/About';
+import Blog from '@/components/Blog';
 import CaseStudies from '@/components/CaseStudies';
 import Contact from '@/components/Contact';
 import Education from '@/components/Education';
@@ -25,6 +26,7 @@ export default function HomePage() {
         <Education />
         <CaseStudies />
         <Projects />
+        <Blog />
         <Skills />
         <Highlights />
         <Contact />

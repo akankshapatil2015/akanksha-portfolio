@@ -1,0 +1,270 @@
+export interface BlogSection {
+  heading: string;
+  paragraphs?: string[];
+  bullets?: string[];
+}
+
+export interface BlogPost {
+  slug: string;
+  title: string;
+  /** About 150–160 characters: shown on the card and as the meta description. */
+  description: string;
+  /** The main search phrase the post is written to rank for. */
+  keyword: string;
+  /** ISO date (YYYY-MM-DD). Set it to the real day you publish. */
+  publishedAt: string;
+  tags: string[];
+  sections: BlogSection[];
+  /**
+   * Drafts are visible in `next dev` (with a banner) but are excluded from
+   * production builds, the home page, the sitemap and static params.
+   */
+  draft: boolean;
+}
+
+const allPosts: BlogPost[] = [
+  {
+    slug: 'core-web-vitals-explained',
+    title: 'What Are Core Web Vitals? A Plain-English Guide to LCP, CLS and INP',
+    description:
+      'Core Web Vitals measure how fast, stable and responsive a page feels. Here is what LCP, CLS and INP mean, the scores to aim for, and how to improve them.',
+    keyword: 'core web vitals explained',
+    publishedAt: '2026-12-27',
+    tags: ['SEO', 'Performance', 'Web'],
+    sections: [
+      {
+        heading: 'Why a “slow” website is really three different problems',
+        paragraphs: [
+          'You open a page and stare at a blank screen. Or the page loads, you go to tap a link, and an ad pushes everything down so you tap the wrong thing. Or you press a button and nothing seems to happen for a second. All three feel like a “slow website”, but they are different problems with different fixes.',
+          'Google measures each of them with a metric, and together those three metrics are called Core Web Vitals. With Core Web Vitals explained in plain English, you will know what each score means, what number to aim for, and what usually fixes a bad one.',
+        ],
+      },
+      {
+        heading: 'What are Core Web Vitals?',
+        paragraphs: [
+          'Core Web Vitals are three measurements from Google that describe how a page feels to real visitors: how quickly the main content appears (LCP), how stable the layout is while it loads (CLS), and how quickly the page responds when you interact with it (INP).',
+          'They are part of the signals Google Search uses to understand page experience. It is worth being honest about how much they matter, though: Google says great scores do not guarantee top rankings, and a relevant, helpful page still matters most. Think of Core Web Vitals as a tie-breaker for search and, more importantly, a direct measure of whether visitors stay or leave.',
+        ],
+      },
+      {
+        heading: 'LCP: how fast the main content appears',
+        paragraphs: [
+          'Largest Contentful Paint (LCP) is the time it takes for the largest image or block of text in view to finish rendering. On most pages that is the hero image, a product photo or the main headline. It is the moment a visitor feels the page has actually loaded.',
+          'A good LCP is 2.5 seconds or less. Anything over 4 seconds is rated poor.',
+        ],
+        bullets: [
+          'Common causes: a slow server response, a large hero image that has not been resized or compressed, CSS and JavaScript that block rendering, and lazy-loading the hero image by mistake, which tells the browser to fetch the most important image last.',
+          'What usually fixes it: serve images in modern formats such as WebP or AVIF at the size they are displayed, tell the browser the hero image is a priority (for example with fetchpriority="high" or a preload hint), use a CDN, and remove or defer code that blocks the first render.',
+        ],
+      },
+      {
+        heading: 'CLS: whether the page jumps around',
+        paragraphs: [
+          'Cumulative Layout Shift (CLS) measures how much visible content moves unexpectedly while you are using the page. Unlike the other two metrics it is a score, not a time: the more content moves, and the further it moves, the higher the number.',
+          'A good CLS is 0.1 or less. Anything over 0.25 is rated poor.',
+        ],
+        bullets: [
+          'Common causes: images and videos without a width and height, ads, embeds or cookie banners that are inserted without reserved space, and web fonts that swap in at a different size from the fallback font.',
+          'What usually fixes it: always give images and videos dimensions or an aspect ratio, reserve a fixed space for ads and banners before they load, and choose fallback fonts that closely match the size of your web font.',
+        ],
+      },
+      {
+        heading: 'INP: how quickly the page reacts',
+        paragraphs: [
+          'Interaction to Next Paint (INP) measures the delay between an interaction, such as a tap, a click or a key press, and the moment the screen visibly updates in response. It looks at interactions across the whole visit, not just the first one. INP replaced the older First Input Delay (FID) metric as a Core Web Vital in March 2024.',
+          'A good INP is 200 milliseconds or less. Anything over 500 milliseconds is rated poor.',
+        ],
+        bullets: [
+          'Common causes: long JavaScript tasks that keep the browser’s main thread busy, heavy third-party scripts such as chat widgets and trackers, and interfaces that re-render far more than they need to after each click.',
+          'What usually fixes it: break long tasks into smaller pieces, ship less JavaScript, load non-essential third-party scripts later, and keep the work done inside click and input handlers small.',
+        ],
+      },
+      {
+        heading: 'How to check your own scores',
+        paragraphs: [
+          'There are two kinds of data, and the difference matters. Field data comes from real Chrome users visiting your site, and it is what Google uses. A page passes when at least 75% of visits have a good experience, which is called the 75th percentile. Lab data comes from a simulated test on a single device. It is less realistic, but it is repeatable, which makes it the best tool for finding and fixing problems.',
+          'The easiest place to start is PageSpeed Insights: paste in a URL and it shows field data at the top (if your site has enough traffic) and a lab test from Lighthouse underneath, with a list of suggested fixes. For a whole site, the Core Web Vitals report in Google Search Console groups pages by problem, so you can see which templates need attention. While developing, the Lighthouse panel in Chrome DevTools gives you the same lab test on your own machine.',
+          'On large sites, the fix almost never happens one page at a time. Working on technical SEO for a site with more than 4,000 pages, I found the real gains come from fixing shared templates and components, such as how every page loads its images, so one change improves thousands of pages at once.',
+        ],
+      },
+      {
+        heading: 'Key takeaways',
+        bullets: [
+          'LCP is loading speed: aim for 2.5 seconds or less, and start by optimizing your hero image.',
+          'CLS is visual stability: aim for 0.1 or less, and start by giving every image and ad a reserved space.',
+          'INP is responsiveness: aim for 200 milliseconds or less, and start by cutting unnecessary JavaScript.',
+          'Check field data in PageSpeed Insights or Search Console, then use Lighthouse to find and fix the cause.',
+        ],
+      },
+    ],
+    draft: false,
+  },
+  {
+    slug: 'passkeys-explained',
+    title: 'Passkeys Explained: Why Passwords Are Being Replaced and How to Switch',
+    description:
+      'Passkeys let you sign in with your fingerprint, face or PIN instead of a password, and they cannot be phished. Here is how they work and how to set one up.',
+    keyword: 'what are passkeys',
+    publishedAt: '2026-12-27',
+    tags: ['Cybersecurity', 'Privacy', 'How-to'],
+    sections: [
+      {
+        heading: 'The trouble with passwords',
+        paragraphs: [
+          'Most of us have too many passwords to remember, so we reuse them or make them simple. When one website is breached, attackers try those same email and password pairs everywhere else. And even a strong, unique password does not help if a convincing fake login page tricks you into typing it in.',
+          'Passkeys are designed to fix all three problems at once, and Apple, Google and Microsoft all support them. So what are passkeys, how do they work, and should you switch? Here is a plain-English guide.',
+        ],
+      },
+      {
+        heading: 'What are passkeys?',
+        paragraphs: [
+          'A passkey is a way to sign in without a password. Instead of typing something you remember, you confirm it is you the same way you unlock your phone or laptop: with your fingerprint, your face or your screen-lock PIN.',
+          'Behind the scenes, a passkey is a secure digital credential stored on your device or in your password manager. There is nothing to remember, nothing to type and nothing for you to accidentally give away.',
+        ],
+      },
+      {
+        heading: 'How passkeys work, without the maths',
+        paragraphs: [
+          'Every passkey comes in two matching halves. Think of it as a lock and a key. When you create a passkey for a website, the website keeps the lock (called the public key), and your device keeps the only key that fits it (called the private key).',
+          'When you sign in, the website sends your device a one-time challenge. You unlock your device with your fingerprint, face or PIN, and your device uses its private key to answer the challenge. The website checks that answer against its lock. If it fits, you are in. Your private key is never sent to the website.',
+          'This is based on open standards called FIDO2 and WebAuthn, developed by the FIDO Alliance together with the major technology companies, which is why passkeys work across browsers, phones and computers.',
+        ],
+      },
+      {
+        heading: 'Why passkeys are safer than passwords',
+        bullets: [
+          'They cannot be phished. A passkey is tied to the exact website it was created for. If a fake site that looks like your bank asks you to sign in, your device simply will not use your bank’s passkey there.',
+          'A data breach leaks nothing useful. Websites only store the public “lock”. Stealing it does not let anyone sign in as you.',
+          'No weak or reused passwords. Every passkey is unique to one account on one website, and you never have to invent one.',
+          'Nothing to type, so nothing to shoulder-surf, and no one-time codes to copy across.',
+        ],
+      },
+      {
+        heading: 'How to set up your first passkey',
+        paragraphs: [
+          'A Google account is a good place to start, because it unlocks so much else. Sign in, open your Google Account settings, go to the Security section and look for the passkeys option, then choose to create a passkey. Your phone or computer will ask for your fingerprint, face or PIN, and that is it. Next time you sign in, choose the passkey option instead of typing your password.',
+          'Apple accounts, Microsoft accounts and a growing list of apps and websites work in a similar way: look for “passkeys” in the account’s security or sign-in settings. Many sites will also offer to create one right after you sign in.',
+          'Signing in on a computer that does not have your passkey is easy too. The website shows a QR code, you scan it with your phone, and your phone confirms the sign-in after checking it is physically nearby.',
+        ],
+      },
+      {
+        heading: 'What if I lose my phone?',
+        paragraphs: [
+          'This is the most common worry, and the answer is usually reassuring. Passkeys saved in iCloud Keychain, Google Password Manager or a password manager such as 1Password or Bitwarden are synced, end-to-end encrypted, to your other devices signed in to the same account. Get a new phone, sign in, and your passkeys come back.',
+          'Even so, keep a backup way in: a second device, recovery codes or a recovery email and phone number. And be aware that moving passkeys from one company’s ecosystem to another is still improving, so if you switch between, say, Android and iPhone often, a cross-platform password manager can make life easier.',
+        ],
+      },
+      {
+        heading: 'Key takeaways',
+        bullets: [
+          'A passkey lets you sign in with your fingerprint, face or PIN instead of a password.',
+          'Passkeys cannot be phished, and a website breach does not expose them.',
+          'Start with your most important account, such as Google, Apple or Microsoft, then add others as sites offer it.',
+          'Keep a recovery option set up, just in case.',
+        ],
+      },
+    ],
+    draft: false,
+  },
+  {
+    slug: 'what-is-an-ai-agent',
+    title: 'What Is an AI Agent? A Beginner’s Guide to the Next Wave of AI',
+    description:
+      'An AI agent does not just answer questions: it plans steps, uses tools and takes actions to finish a task. Here is how agents work, real examples and the risks.',
+    keyword: 'what is an ai agent',
+    publishedAt: '2026-12-27',
+    tags: ['AI', 'Explainer'],
+    sections: [
+      {
+        heading: 'From answers to actions',
+        paragraphs: [
+          'Ask a chatbot “What are some good flights from Pune to Goa next Friday?” and you get an answer: a list of options you still have to check and book yourself. Now imagine saying “Find the cheapest morning flight from Pune to Goa next Friday and add it to my calendar”, and the task simply gets done.',
+          'That second assistant is an AI agent. So what is an AI agent, exactly, and how is it different from the chatbots most of us already use? This guide explains how agents work, where you can find them today and what to watch out for.',
+        ],
+      },
+      {
+        heading: 'Chatbot vs AI agent',
+        paragraphs: [
+          'A chatbot responds to one message at a time. You ask, it answers, and then it waits for you. Every next step is yours.',
+          'An AI agent is given a goal rather than a question. It works out the steps needed to reach that goal, carries them out, looks at what happened and decides what to do next, repeating until the job is finished or it needs your input. In short: a chatbot talks, an agent acts.',
+        ],
+      },
+      {
+        heading: 'How an AI agent works',
+        paragraphs: ['Most AI agents are built from the same five parts.'],
+        bullets: [
+          'The model: a large language model, the same kind of AI behind popular chatbots, which reads the goal and decides the next step.',
+          'Tools: things the agent is allowed to use, such as web search, a calculator, a code editor, a calendar, email or a company’s internal systems.',
+          'The loop: plan, act, check the result, then plan again. This loop is what lets an agent recover when a step does not go as expected.',
+          'Memory: notes on what it has already done and learned during the task, so it does not repeat itself or lose track.',
+          'Guardrails: limits on what it is allowed to do, and rules about when it must stop and ask a human before acting.',
+        ],
+      },
+      {
+        heading: 'Real examples you can see today',
+        bullets: [
+          'Coding agents: tools such as GitHub Copilot, Cursor and Claude Code can read a codebase, make changes across several files, run the tests and fix what fails. As a frontend developer I use AI coding tools every day for debugging, exploring unfamiliar code and refactoring, and I review every change before it goes in.',
+          'Browser agents: assistants that open websites and click, type and scroll for you to complete tasks such as research, form filling or shopping.',
+          'Customer-support agents: systems that can look up your order, check a refund policy and process the refund, handing over to a human when a case is unusual.',
+        ],
+      },
+      {
+        heading: 'Risks and limits',
+        paragraphs: [
+          'Agents are powerful precisely because they can take actions, and that is also what makes their mistakes more serious than a chatbot giving a wrong answer.',
+        ],
+        bullets: [
+          'Mistakes compound: a small error early in a long task can lead every later step in the wrong direction.',
+          'Prompt injection: a web page, document or email can contain hidden instructions designed to trick an agent into doing something its user never asked for. It is ranked as the top risk in the OWASP Top 10 for Large Language Model Applications.',
+          'Permissions: an agent that can read your email or make payments needs tight limits on what it can access and do.',
+          'Human in the loop: for anything important or irreversible, such as sending money, deleting files or emailing people, a good agent should stop and ask you first.',
+        ],
+      },
+      {
+        heading: 'What this means for you',
+        paragraphs: [
+          'AI agents are already good at repetitive, multi-step work: gathering information, filling in routine details and handling well-defined tasks. They are not yet reliable enough to be left alone with anything important, so the best way to use them today is as a fast assistant whose work you check.',
+          'The shift is simple to remember: we are moving from AI that tells us what to do to AI that does it for us. Learning how to give agents clear goals, and how to check their work, is quickly becoming a useful everyday skill.',
+        ],
+      },
+      {
+        heading: 'Key takeaways',
+        bullets: [
+          'A chatbot answers questions; an AI agent takes actions to complete a goal.',
+          'Agents combine a language model, tools, a plan-act-check loop, memory and guardrails.',
+          'Coding, browsing and customer support are where agents are most visible today.',
+          'Watch for compounding mistakes and prompt injection, and keep a human in the loop for important actions.',
+        ],
+      },
+    ],
+    draft: false,
+  },
+];
+
+const showDrafts = process.env.NODE_ENV === 'development';
+
+/** Posts visible in this environment (drafts only in development), newest first. */
+export const blogPosts: BlogPost[] = allPosts
+  .filter((post) => showDrafts || !post.draft)
+  .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+
+export function getBlogPost(slug: string): BlogPost | undefined {
+  return blogPosts.find((post) => post.slug === slug);
+}
+
+/** Estimated reading time in minutes, at about 200 words per minute. */
+export function readingTime(post: BlogPost): number {
+  const text = post.sections
+    .flatMap((section) => [section.heading, ...(section.paragraphs ?? []), ...(section.bullets ?? [])])
+    .join(' ');
+  return Math.max(1, Math.round(text.split(/\s+/).length / 200));
+}
+
+export function formatPostDate(iso: string): string {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
