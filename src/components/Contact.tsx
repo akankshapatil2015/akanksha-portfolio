@@ -4,7 +4,6 @@ import { useState, type FormEvent } from 'react';
 import { siteConfig } from '@/data/site';
 import SectionHeading from './SectionHeading';
 
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mkjnbpgd';
 
 type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'done'; message: string };
 
@@ -18,7 +17,7 @@ export default function Contact() {
     setStatus({ kind: 'sending' });
 
     try {
-      const response = await fetch(FORMSPREE_ENDPOINT, {
+      const response = await fetch(siteConfig.contactFormEndpoint, {
         method: 'POST',
         body: new FormData(form),
         headers: { Accept: 'application/json' },

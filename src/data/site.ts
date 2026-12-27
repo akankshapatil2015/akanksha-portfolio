@@ -15,6 +15,7 @@ export const siteConfig = {
   phone: '+917840967248',
   phoneDisplay: '+91 78409 67248',
   resume: '/Akanksha_Patil_Resume.pdf',
+  contactFormEndpoint: 'https://formspree.io/f/mkjnbpgd',
   social: {
     github: 'https://github.com/akankshapatil2015',
     linkedin: 'https://www.linkedin.com/in/akankshapatil2015/',
