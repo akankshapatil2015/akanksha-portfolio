@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { blogPosts, formatPostDate, readingTime } from '@/data/blog';
 import SectionHeading from './SectionHeading';
@@ -17,7 +18,15 @@ export default function Blog() {
 
       <div className='case-study-grid'>
         {blogPosts.map((post) => (
-          <article className='case-study-card' key={post.slug}>
+          <article className='case-study-card blog-card' key={post.slug}>
+            <Image
+              src={post.cover.src}
+              alt=''
+              className='blog-card-cover'
+              placeholder='blur'
+              sizes='(max-width: 760px) 100vw, 540px'
+            />
+
             <div className='case-study-meta'>
               <span>
                 <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>

@@ -1,7 +1,24 @@
+import type { StaticImageData } from 'next/image';
+import agentCover from '@/assets/blog/agent-cover.png';
+import agentLoop from '@/assets/blog/agent-loop.png';
+import cwvCover from '@/assets/blog/cwv-cover.png';
+import cwvThresholds from '@/assets/blog/cwv-thresholds.png';
+import passkeysCover from '@/assets/blog/passkeys-cover.png';
+import passkeysFlow from '@/assets/blog/passkeys-flow.png';
+
+export interface BlogImage {
+  src: StaticImageData;
+  /** Describes what the image shows, for screen readers and search. */
+  alt: string;
+  caption?: string;
+}
+
 export interface BlogSection {
   heading: string;
   paragraphs?: string[];
   bullets?: string[];
+  /** Shown after the section's text. */
+  figure?: BlogImage;
 }
 
 export interface BlogPost {
@@ -14,6 +31,8 @@ export interface BlogPost {
   /** ISO date (YYYY-MM-DD). Set it to the real day you publish. */
   publishedAt: string;
   tags: string[];
+  /** 1200×630: shown on the card, at the top of the post and as the share preview. */
+  cover: BlogImage;
   sections: BlogSection[];
   /**
    * Drafts are visible in `next dev` (with a banner) but are excluded from
@@ -31,6 +50,10 @@ const allPosts: BlogPost[] = [
     keyword: 'core web vitals explained',
     publishedAt: '2026-12-27',
     tags: ['SEO', 'Performance', 'Web'],
+    cover: {
+      src: cwvCover,
+      alt: 'Core Web Vitals: gauges showing good scores for LCP, CLS and INP next to a browser window with its largest element highlighted.',
+    },
     sections: [
       {
         heading: 'Why a “slow” website is really three different problems',
@@ -45,6 +68,11 @@ const allPosts: BlogPost[] = [
           'Core Web Vitals are three measurements from Google that describe how a page feels to real visitors: how quickly the main content appears (LCP), how stable the layout is while it loads (CLS), and how quickly the page responds when you interact with it (INP).',
           'They are part of the signals Google Search uses to understand page experience. It is worth being honest about how much they matter, though: Google says great scores do not guarantee top rankings, and a relevant, helpful page still matters most. Think of Core Web Vitals as a tie-breaker for search and, more importantly, a direct measure of whether visitors stay or leave.',
         ],
+        figure: {
+          src: cwvThresholds,
+          alt: 'Thresholds for each metric. LCP: good up to 2.5 seconds, poor over 4 seconds. INP: good up to 200 milliseconds, poor over 500 milliseconds. CLS: good up to 0.1, poor over 0.25.',
+          caption: 'The “good”, “needs improvement” and “poor” ranges for each Core Web Vital.',
+        },
       },
       {
         heading: 'LCP: how fast the main content appears',
@@ -107,6 +135,10 @@ const allPosts: BlogPost[] = [
     keyword: 'what are passkeys',
     publishedAt: '2026-12-27',
     tags: ['Cybersecurity', 'Privacy', 'How-to'],
+    cover: {
+      src: passkeysCover,
+      alt: 'Passkeys: a phone sign-in screen with a fingerprint prompt and a key, next to a crossed-out password field.',
+    },
     sections: [
       {
         heading: 'The trouble with passwords',
@@ -129,6 +161,11 @@ const allPosts: BlogPost[] = [
           'When you sign in, the website sends your device a one-time challenge. You unlock your device with your fingerprint, face or PIN, and your device uses its private key to answer the challenge. The website checks that answer against its lock. If it fits, you are in. Your private key is never sent to the website.',
           'This is based on open standards called FIDO2 and WebAuthn, developed by the FIDO Alliance together with the major technology companies, which is why passkeys work across browsers, phones and computers.',
         ],
+        figure: {
+          src: passkeysFlow,
+          alt: 'Passkey sign-in in four steps: the website sends a one-time challenge, you unlock your device with fingerprint, face or PIN, the device signs the challenge with its private key, and the website checks it with the public key.',
+          caption: 'The website only ever stores the public key. The private key is never sent to it.',
+        },
       },
       {
         heading: 'Why passkeys are safer than passwords',
@@ -174,6 +211,10 @@ const allPosts: BlogPost[] = [
     keyword: 'what is an ai agent',
     publishedAt: '2026-12-27',
     tags: ['AI', 'Explainer'],
+    cover: {
+      src: agentCover,
+      alt: 'AI agents: a loop of plan, act and check around a goal, with search, code and calendar tools.',
+    },
     sections: [
       {
         heading: 'From answers to actions',
@@ -199,6 +240,11 @@ const allPosts: BlogPost[] = [
           'Memory: notes on what it has already done and learned during the task, so it does not repeat itself or lose track.',
           'Guardrails: limits on what it is allowed to do, and rules about when it must stop and ask a human before acting.',
         ],
+        figure: {
+          src: agentLoop,
+          alt: 'An AI agent takes a goal from you, then repeats plan, act and check, using tools such as web search, code and email, within guardrails, until the task is done or it asks you.',
+          caption: 'An agent loops through plan, act and check, using tools within the limits it is given.',
+        },
       },
       {
         heading: 'Real examples you can see today',

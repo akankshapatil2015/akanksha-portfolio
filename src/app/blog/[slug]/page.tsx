@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Footer from '@/components/Footer';
@@ -40,13 +41,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       publishedTime: post.publishedAt,
       authors: [siteConfig.name],
       tags: post.tags,
-      images: ['/og-image.png'],
+      images: [{ url: post.cover.src.src, width: post.cover.src.width, height: post.cover.src.height, alt: post.cover.alt }],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description: post.description,
-      images: ['/og-image.png'],
+      images: [post.cover.src.src],
     },
   };
 }
@@ -69,7 +70,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         description: post.description,
         url,
         mainEntityOfPage: url,
-        image: `${siteConfig.url}/og-image.png`,
+        image: `${siteConfig.url}${post.cover.src.src}`,
         datePublished: post.publishedAt,
         author: { '@type': 'Person', name: siteConfig.name, url: siteConfig.url },
         keywords: [post.keyword, ...post.tags].join(', '),
@@ -118,6 +119,15 @@ export default async function BlogPostPage({ params }: PageProps) {
             </ul>
           </header>
 
+          <Image
+            src={post.cover.src}
+            alt={post.cover.alt}
+            className='blog-cover'
+            placeholder='blur'
+            preload
+            sizes='(max-width: 868px) calc(100vw - 48px), 820px'
+          />
+
           {post.sections.map((section) => (
             <section className='case-study-section' key={section.heading}>
               <h2>{section.heading}</h2>
@@ -130,6 +140,17 @@ export default async function BlogPostPage({ params }: PageProps) {
                     <li key={bullet}>{bullet}</li>
                   ))}
                 </ul>
+              )}
+              {section.figure && (
+                <figure className='blog-figure'>
+                  <Image
+                    src={section.figure.src}
+                    alt={section.figure.alt}
+                    placeholder='blur'
+                    sizes='(max-width: 868px) calc(100vw - 48px), 820px'
+                  />
+                  {section.figure.caption && <figcaption>{section.figure.caption}</figcaption>}
+                </figure>
               )}
             </section>
           ))}

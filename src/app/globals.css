@@ -3103,3 +3103,40 @@ img {
     transition-duration: 0.01ms !important;
   }
 }
+/* ---------- Blog images ---------- */
+
+.blog-card {
+  overflow: hidden;
+}
+
+.blog-card-cover {
+  width: calc(100% + 64px);
+  height: auto;
+  margin: -32px -32px 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.blog-cover,
+.blog-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.blog-cover {
+  margin-bottom: 48px;
+}
+
+.blog-figure {
+  margin: 28px 0 0;
+}
+
+.blog-figure figcaption {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
