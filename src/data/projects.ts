@@ -63,8 +63,8 @@ export const projects: Project[] = [
     number: '05',
     title: '2048 Game Implementation',
     description:
-      'A browser-based 2048 game built with HTML, CSS, and JavaScript, featuring tile merging, keyboard controls, game-over detection, a restart flow, and a responsive game interface.',
-    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Game Logic', 'DOM Manipulation', 'Responsive UI'],
+      'A browser-based 2048 game in plain JavaScript, playable with arrow keys or swipes. Features sliding and merging animations, 20-step undo, and a best score and current game that survive a refresh. The game rules are separate from the page code and covered by unit tests.',
+    technologies: ['JavaScript', 'HTML5', 'CSS3', 'Touch Controls', 'CSS Animations', 'Local Storage', 'Unit Testing', 'Responsive UI'],
     image: game2048Image,
     liveDemoLink: 'https://game-2048-dusky.vercel.app/',
     githubLink: 'https://github.com/akankshapatil2015/game-2048',
