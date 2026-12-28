@@ -1,6 +1,9 @@
 import type { StaticImageData } from 'next/image';
+import antigravityScreenshot from '@/assets/antigravity.png';
 import agentCover from '@/assets/blog/agent-cover.png';
 import agentLoop from '@/assets/blog/agent-loop.png';
+import antigravityCover from '@/assets/blog/antigravity-cover.png';
+import antigravityLoop from '@/assets/blog/antigravity-loop.png';
 import cwvCover from '@/assets/blog/cwv-cover.png';
 import cwvThresholds from '@/assets/blog/cwv-thresholds.png';
 import passkeysCover from '@/assets/blog/passkeys-cover.png';
@@ -42,6 +45,86 @@ export interface BlogPost {
 }
 
 const allPosts: BlogPost[] = [
+  {
+    slug: 'antigravity-clone-matter-js',
+    title: 'How I Built an Antigravity Clone with Matter.js and Canvas',
+    description:
+      'How I built an antigravity physics playground with Matter.js, Canvas and plain JavaScript: how it works, what the code taught me, and what I would fix next.',
+    keyword: 'matter.js antigravity clone',
+    publishedAt: '2026-12-27',
+    tags: ['JavaScript', 'Matter.js', 'Canvas'],
+    cover: {
+      src: antigravityCover,
+      alt: 'Antigravity: colourful word pills such as Physics, Bounce and Drag Me floating upwards.',
+    },
+    sections: [
+      {
+        heading: 'Why I built it',
+        paragraphs: [
+          'Most of my professional work is React and Next.js: components, state, page speed and SEO. In that world the browser handles layout, and things stay where you put them. In March 2026 I built something where they do not.',
+          'My Antigravity clone is a small physics playground inspired by the browser experiments where a page loses its grip and everything tumbles down. (It has nothing to do with Google’s AI code editor of the same name.) It has no framework and no build step, just one HTML file, one CSS file and about 200 lines of JavaScript, with Matter.js handling the physics.',
+        ],
+      },
+      {
+        heading: 'What it does',
+        paragraphs: [
+          'The page opens with 12 colourful word pills falling through a night sky. Click an empty spot to add another, or grab one and throw it. The buttons switch gravity between down, up and zero, blast everything away from the centre, or clear the screen.',
+        ],
+        figure: {
+          src: antigravityScreenshot,
+          alt: 'The Antigravity clone: word pills piled along the bottom of a starry screen, with buttons for gravity, explode, add element and clear.',
+          caption: 'The finished project, with gravity pointing down.',
+        },
+      },
+      {
+        heading: 'The key idea: physics and drawing are separate jobs',
+        paragraphs: [
+          'Matter.js does not need to draw anything. It keeps a list of invisible rigid bodies and works out where each one should be after gravity, collisions, bounce and friction. Drawing them is a separate job.',
+          'So I wrote my own render loop. On every frame it clears the canvas, reads each body’s position and angle, and draws a rounded pill with a word on it. If you know React, the split feels familiar: the physics world is the state, and the canvas is a view of it. The difference is that nothing re-renders for you. You redraw everything, every frame.',
+        ],
+        figure: {
+          src: antigravityLoop,
+          alt: 'Your input applies forces to Matter.js, which calculates gravity, collisions, bounce and friction. Canvas reads each body’s x, y and angle and draws every pill, then the next frame begins.',
+          caption: 'Input changes the physics world, and the canvas draws whatever that world looks like now.',
+        },
+      },
+      {
+        heading: 'Four details that make it work',
+        bullets: [
+          'Pills that fit their words: before creating a body, the code measures the text with the Canvas API and adds padding. The physics shape and the drawn shape use the same size, so pills touch where they look like they touch.',
+          'Walls you cannot see: four static bodies sit just outside the screen edges. Without them, every pill would fall out of view and never come back.',
+          'Click or drag: both start with a mouse press on the same canvas. The click handler checks whether Matter.js is holding a pill, and only adds a new one if it is not.',
+          'Antigravity in one number: vertical gravity is 1 for down, -1 for up and 0 for zero gravity. A little air friction means floating pills slow down instead of drifting forever.',
+        ],
+      },
+      {
+        heading: 'The explosion does not work the way I described it',
+        paragraphs: [
+          'My README says that pills closer to the centre get a stronger push. Rereading the code for this article, I found that is not true. The force is divided by the distance, but then multiplied by the horizontal and vertical offsets, which grow with that same distance. The two cancel out, so every pill gets an equally strong push and only the direction changes.',
+          'What does vary is weight. Matter.js gives larger bodies more mass, so the same push sends a short word like “Fun!” off faster than a long one like “Matter.js”. It looks good on screen, which is exactly why the mistake was easy to miss.',
+        ],
+      },
+      {
+        heading: 'What I would fix next',
+        bullets: [
+          'Resizing: the canvas resizes with the window, but the invisible walls stay where they were first built. They should be rebuilt too.',
+          'Sharpness: the canvas ignores the device pixel ratio, so text can look soft on high-density screens.',
+          'Performance: there is no limit on the number of pills, and each one is drawn with a blurred shadow on every frame. I would cap the count and draw each pill once to an off-screen canvas.',
+          'Accessibility: the page should respect the reduced-motion setting, and the canvas needs a text alternative.',
+        ],
+      },
+      {
+        heading: 'Key takeaways',
+        bullets: [
+          'A physics engine calculates and a canvas draws. Keeping them apart keeps the code small.',
+          'Most of the realism comes from a few numbers: gravity, bounce, friction and air friction.',
+          'Looking right is not the same as being right, so check what the maths actually does.',
+          'You can play with the live demo or read the source from the Projects section of this site.',
+        ],
+      },
+    ],
+    draft: true,
+  },
   {
     slug: 'core-web-vitals-explained',
     title: 'What Are Core Web Vitals? A Plain-English Guide to LCP, CLS and INP',
