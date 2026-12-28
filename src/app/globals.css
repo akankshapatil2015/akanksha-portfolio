@@ -62,7 +62,9 @@ body {
 }
 
 main {
-  overflow: hidden;
+  display: flow-root;
+  overflow: hidden; /* fallback for browsers without clip */
+  overflow: clip; /* unlike hidden, menu links cannot scroll this sideways */
 }
 
 a {
