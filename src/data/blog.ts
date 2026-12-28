@@ -3,6 +3,7 @@ import antigravityScreenshot from '@/assets/antigravity.png';
 import agentCover from '@/assets/blog/agent-cover.png';
 import agentLoop from '@/assets/blog/agent-loop.png';
 import antigravityCover from '@/assets/blog/antigravity-cover.png';
+import antigravityDropped from '@/assets/blog/antigravity-dropped.png';
 import antigravityLoop from '@/assets/blog/antigravity-loop.png';
 import cwvCover from '@/assets/blog/cwv-cover.png';
 import cwvThresholds from '@/assets/blog/cwv-thresholds.png';
@@ -49,7 +50,7 @@ const allPosts: BlogPost[] = [
     slug: 'antigravity-clone-matter-js',
     title: 'How I Built an Antigravity Clone with Matter.js and Canvas',
     description:
-      'How I built an antigravity physics playground with Matter.js, Canvas and plain JavaScript: how it works, what the code taught me, and what I would fix next.',
+      'How I built an antigravity physics playground with Matter.js, Canvas and plain JavaScript: how it works, the bugs I found when I reread my code, and how I fixed them.',
     keyword: 'matter.js antigravity clone',
     publishedAt: '2026-12-27',
     tags: ['JavaScript', 'Matter.js', 'Canvas'],
@@ -61,19 +62,20 @@ const allPosts: BlogPost[] = [
       {
         heading: 'Why I built it',
         paragraphs: [
-          'Most of my professional work is React and Next.js: components, state, page speed and SEO. In that world the browser handles layout, and things stay where you put them. In March 2026 I built something where they do not.',
-          'My Antigravity clone is a small physics playground inspired by the browser experiments where a page loses its grip and everything tumbles down. (It has nothing to do with Google’s AI code editor of the same name.) It has no framework and no build step, just one HTML file, one CSS file and about 200 lines of JavaScript, with Matter.js handling the physics.',
+          'Most of my professional work is React and Next.js: components, state, page speed and SEO. In that world the browser handles layout, and things stay where you put them. In March 2026 I built something where they do not, and in December I came back to fix what I had got wrong.',
+          'My Antigravity clone is a small physics playground inspired by the browser experiments where a page loses its grip and everything tumbles down. (It has nothing to do with Google’s AI code editor of the same name.) It has no framework and no build step, just one HTML file, one CSS file and about 420 lines of my own JavaScript, with Matter.js handling the physics.',
         ],
       },
       {
         heading: 'What it does',
         paragraphs: [
-          'The page opens with 12 colourful word pills falling through a night sky. Click an empty spot to add another, or grab one and throw it. The buttons switch gravity between down, up and zero, blast everything away from the centre, or clear the screen.',
+          'The page opens with 12 colourful word pills falling through a night sky. Click or tap an empty spot to add another, type a word of your own, or grab a pill and throw it. The buttons switch gravity between down, up and zero, blast everything away from the centre, or clear the screen.',
+          'My favourite button is Drop Page. The title, the word box and the buttons themselves fall down and join the pile. You can throw them around, and the buttons still work when you click them. Restore Page, or the Escape key, sends everything back to its place.',
         ],
         figure: {
-          src: antigravityScreenshot,
-          alt: 'The Antigravity clone: word pills piled along the bottom of a starry screen, with buttons for gravity, explode, add element and clear.',
-          caption: 'The finished project, with gravity pointing down.',
+          src: antigravityDropped,
+          alt: 'The Antigravity clone after pressing Drop Page: the title, word box and buttons lie at the bottom of a starry screen among colourful word pills.',
+          caption: 'After pressing Drop Page, the title and buttons land among the pills.',
         },
       },
       {
@@ -89,28 +91,48 @@ const allPosts: BlogPost[] = [
         },
       },
       {
+        heading: 'How the page itself falls',
+        paragraphs: [
+          'The falling title and buttons are not drawn on the canvas. They are still the real HTML elements. When you press Drop Page, the code measures each one, creates a physics body of the same size in the same place, and then moves the element on every frame with a CSS transform.',
+          'This works because of the split above. Matter.js does not care whether a body ends up as a canvas drawing or a button. The fiddly part was telling a throw from a click: if you drag a button more than 10 pixels, the click that follows is ignored, so throwing Clear does not clear the screen.',
+        ],
+      },
+      {
         heading: 'Four details that make it work',
         bullets: [
           'Pills that fit their words: before creating a body, the code measures the text with the Canvas API and adds padding. The physics shape and the drawn shape use the same size, so pills touch where they look like they touch.',
-          'Walls you cannot see: four static bodies sit just outside the screen edges. Without them, every pill would fall out of view and never come back.',
-          'Click or drag: both start with a mouse press on the same canvas. The click handler checks whether Matter.js is holding a pill, and only adds a new one if it is not.',
+          'Walls you cannot see: four static bodies sit just outside the play area, and the floor stops above the buttons. Without them, every pill would fall out of view and never come back.',
+          'Tap or drag: both start with a press on the same canvas. A new pill appears only if the press began on empty space and moved no more than 10 pixels.',
           'Antigravity in one number: vertical gravity is 1 for down, -1 for up and 0 for zero gravity. A little air friction means floating pills slow down instead of drifting forever.',
         ],
       },
       {
-        heading: 'The explosion does not work the way I described it',
+        heading: 'The explosion did not work the way I described it',
         paragraphs: [
-          'My README says that pills closer to the centre get a stronger push. Rereading the code for this article, I found that is not true. The force is divided by the distance, but then multiplied by the horizontal and vertical offsets, which grow with that same distance. The two cancel out, so every pill gets an equally strong push and only the direction changes.',
-          'What does vary is weight. Matter.js gives larger bodies more mass, so the same push sends a short word like “Fun!” off faster than a long one like “Matter.js”. It looks good on screen, which is exactly why the mistake was easy to miss.',
+          'My README said that pills closer to the centre got a stronger push. When I reread the code, I found that was not true. The force was divided by the distance, but then multiplied by the horizontal and vertical offsets, which grow with that same distance. The two cancelled out, so every pill got an equally strong push and only the direction changed. It looked good on screen, which is exactly why the mistake was easy to miss.',
+          'Now the code sets each pill’s speed directly, from 28 at the centre down to 14 at the furthest corner. Pills resting on the floor had another problem: most of them were being pushed into it. They are now launched up and off it instead.',
         ],
       },
       {
-        heading: 'What I would fix next',
+        heading: 'What else I fixed',
         bullets: [
-          'Resizing: the canvas resizes with the window, but the invisible walls stay where they were first built. They should be rebuilt too.',
-          'Sharpness: the canvas ignores the device pixel ratio, so text can look soft on high-density screens.',
-          'Performance: there is no limit on the number of pills, and each one is drawn with a blurred shadow on every frame. I would cap the count and draw each pill once to an off-screen canvas.',
+          'Resizing: the canvas used to resize with the window while the invisible walls stayed where they were. Now the walls are rebuilt, and any pill left outside is moved back in.',
+          'Sharpness: the canvas ignored the device pixel ratio, so text could look soft on high-density screens. It now draws at the screen’s real resolution.',
+          'Speed: every pill was drawn with a blurred shadow on every frame. Each one is now drawn once to a small hidden canvas, and that image is reused.',
+          'Too many pills: there was no limit. Now there are at most 150, fewer on small screens, and the oldest go first.',
+          'Touch: tapping did not add pills on a phone, because Matter.js cancels touch events on the canvas and the click never arrives. Pointer events cover mouse, touch and pen.',
+        ],
+        figure: {
+          src: antigravityScreenshot,
+          alt: 'The first version of the Antigravity clone: word pills piled along the bottom of a starry screen, some of them hidden behind the buttons.',
+          caption: 'The first version, from March 2026. Pills could end up behind the buttons, so I raised the floor.',
+        },
+      },
+      {
+        heading: 'What I would do next',
+        bullets: [
           'Accessibility: the page should respect the reduced-motion setting, and the canvas needs a text alternative.',
+          'Structure: everything is in one script file. I would split the physics, the drawing and the falling page into separate modules.',
         ],
       },
       {
@@ -118,7 +140,7 @@ const allPosts: BlogPost[] = [
         bullets: [
           'A physics engine calculates and a canvas draws. Keeping them apart keeps the code small.',
           'Most of the realism comes from a few numbers: gravity, bounce, friction and air friction.',
-          'Looking right is not the same as being right, so check what the maths actually does.',
+          'Looking right is not the same as being right, so reread your own code and check what the maths actually does.',
           'You can play with the live demo or read the source from the Projects section of this site.',
         ],
       },
