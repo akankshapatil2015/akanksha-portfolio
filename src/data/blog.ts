@@ -3,7 +3,7 @@ import antigravityScreenshot from '@/assets/antigravity.png';
 import agentCover from '@/assets/blog/agent-cover.png';
 import agentLoop from '@/assets/blog/agent-loop.png';
 import antigravityCover from '@/assets/blog/antigravity-cover.png';
-import antigravityDropped from '@/assets/blog/antigravity-dropped.png';
+import antigravityDropped from '@/assets/blog/antigravity-dropped.webp';
 import antigravityLoop from '@/assets/blog/antigravity-loop.png';
 import cwvCover from '@/assets/blog/cwv-cover.png';
 import cwvThresholds from '@/assets/blog/cwv-thresholds.png';

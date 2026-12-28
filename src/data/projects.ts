@@ -1,6 +1,6 @@
 import type { StaticImageData } from 'next/image';
 import learnovaImage from '@/assets/learnova.png';
-import antigravityImage from '@/assets/antigravity.png';
+import antigravityImage from '@/assets/blog/antigravity-dropped.webp';
 import dashboardImage from '@/assets/dashboard.png';
 import extrovertsImage from '@/assets/extroverts.png';
 import game2048Image from '@/assets/game2048.png';
@@ -33,8 +33,8 @@ export const projects: Project[] = [
     number: '02',
     title: 'Anti-Gravity Interactive Simulation',
     description:
-      'A browser-based physics experiment with Matter.js, Canvas rendering, collision detection, and responsive interactions.',
-    technologies: ['JavaScript', 'Matter.js', 'HTML5 Canvas', 'Physics Simulation', 'Performance'],
+      'A physics playground where you throw word pills around, flip gravity and set off explosions. Drop Page makes the real title and buttons fall into the pile, and the buttons still work. Built with Matter.js and a custom Canvas render loop, with mouse and touch support.',
+    technologies: ['JavaScript', 'Matter.js', 'HTML5 Canvas', 'Physics Simulation', 'Pointer Events', 'Performance'],
     image: antigravityImage,
     liveDemoLink: 'https://antigravity-clone-psi.vercel.app/',
     githubLink: 'https://github.com/akankshapatil2015/antigravity-clone',
