@@ -52,7 +52,7 @@ const allPosts: BlogPost[] = [
     description:
       'How I built an antigravity physics playground with Matter.js, Canvas and plain JavaScript: how it works, the bugs I found when I reread my code, and how I fixed them.',
     keyword: 'matter.js antigravity clone',
-    publishedAt: '2026-12-27',
+    publishedAt: '2026-12-28',
     tags: ['JavaScript', 'Matter.js', 'Canvas'],
     cover: {
       src: antigravityCover,
@@ -145,7 +145,7 @@ const allPosts: BlogPost[] = [
         ],
       },
     ],
-    draft: true,
+    draft: false,
   },
   {
     slug: 'core-web-vitals-explained',
