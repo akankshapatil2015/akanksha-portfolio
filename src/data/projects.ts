@@ -2,7 +2,7 @@ import type { StaticImageData } from 'next/image';
 import learnovaImage from '@/assets/learnova.png';
 import antigravityImage from '@/assets/blog/antigravity-dropped.webp';
 import dashboardImage from '@/assets/dashboard.png';
-import extrovertsImage from '@/assets/extroverts.png';
+import kinloopImage from '@/assets/kinloop.png';
 import game2048Image from '@/assets/game2048.png';
 
 export interface Project {
@@ -51,13 +51,13 @@ export const projects: Project[] = [
   },
   {
     number: '04',
-    title: 'Extroverts Signup Wizard',
+    title: 'Kinloop: Multi-Step Signup Flow',
     description:
-      'A responsive multi-step signup experience built with React, featuring form validation, step navigation, interactive UI states, loading feedback, and a mobile-first design.',
-    technologies: ['React', 'JavaScript', 'CSS', 'Multi-step Form', 'Form Validation', 'Responsive UI'],
-    image: extrovertsImage,
-    liveDemoLink: 'https://extroverts-signup-wizard-three.vercel.app/',
-    githubLink: 'https://github.com/akankshapatil2015/extroverts-signup-wizard',
+      'Signup flow for a fictional app that helps people nearby make plans. Four steps cover email, a one-time code, profile and location, with Zod validation, an 18+ age check and cities that follow the chosen state. The code input accepts typing or pasting, errors are announced to screen readers, and going back keeps your answers. Code delivery is simulated for the demo.',
+    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'React Hook Form', 'Zod', 'Multi-step Form', 'Accessibility'],
+    image: kinloopImage,
+    liveDemoLink: 'https://kinloop-akanksha.vercel.app/',
+    githubLink: 'https://github.com/akankshapatil2015/kinloop',
   },
   {
     number: '05',
